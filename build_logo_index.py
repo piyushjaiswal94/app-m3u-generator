@@ -18,6 +18,9 @@ REGIONS = {
     "brazil": "BR", "mexico": "MX", "argentina": "AR", "chile": "CL",
     "denmark": "DK", "norway": "NO", "sweden": "SE", "australia": "AU",
     "new zealand": "NZ", "japan": "JP",
+    "united arab emirates": "AE", "belgium": "BE", "egypt": "EG", "finland": "FI",
+    "ireland": "IE", "luxembourg": "LU", "netherlands": "NL", "philippines": "PH",
+    "portugal": "PT", "saudi arabia": "SA", "singapore": "SG", "thailand": "TH",
 }
 REGION_CODES = set(REGIONS.values())
 PROVIDERS = ("samsungtvplus", "plutotv", "plex", "roku", "tubi")
@@ -64,6 +67,8 @@ def build(channels, logos):
     curated = json.loads(curated_path.read_text(encoding="utf-8")) if curated_path.exists() else {}
     curated = {channel_key(name): item["url"] for name, item in curated.items()
                if item.get("license") == "Public domain" and item.get("url", "").startswith("https://")}
+    wiki_path = ROOT / "wiki_logo_matches.json"
+    wiki = json.loads(wiki_path.read_text(encoding="utf-8")) if wiki_path.exists() else {}
     output = {}
     for path in PLAYLISTS.glob("*.m3u"):
         match = re.fullmatch(r"(" + "|".join(PROVIDERS) + r")_([a-z]+)", path.stem)
@@ -81,6 +86,9 @@ def build(channels, logos):
             group = re.search(r'group-title="([^"]*)"', line)
             if not country and group:
                 country = REGIONS.get(normalized(group.group(1)))
+            wiki_match = wiki.get((country or "") + ":" + name, {})
+            if wiki_match.get("license") == "Public domain" and wiki_match.get("url", "").startswith("https://"):
+                entries[name] = wiki_match["url"]
             if match.group(1) == "samsungtvplus" and country == "US" and name in curated:
                 entries[name] = curated[name]
             candidates = by_name.get(name, set())

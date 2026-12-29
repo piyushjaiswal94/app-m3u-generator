@@ -10,7 +10,7 @@ on:
     paths:
       - 'generate_playlists.py'
       - 'build_logo_index.py'
-      - 'research_station_logos.py'
+      - 'research_channel_logos.py'
       - '.github/workflows/generate_playlists.yml'
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
 
       - name: Research public domain station logos
         continue-on-error: true
-        run: python research_station_logos.py
+        run: python research_channel_logos.py
 
       - name: Build online logo indexes
         continue-on-error: true
@@ -72,6 +72,7 @@ jobs:
           mkdir -p playlists
           git add -A playlists/
           git add -f samsung_us_commons_logos.json
+          if [ -f wiki_logo_matches.json ]; then git add wiki_logo_matches.json; fi
           
           # Only commit if there are changes to avoid workflow errors
           if [ -n "$(git status --porcelain)" ]; then

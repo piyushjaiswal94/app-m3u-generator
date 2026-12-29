@@ -98,3 +98,12 @@ If you want to modify the regions or script logic:
 
 Support these services by visiting their official sites:
 [Pluto TV](https://pluto.tv), [Plex](https://www.plex.tv), [Samsung TV Plus](https://www.samsungtvplus.com), [Tubi TV](https://tubitv.com), [Roku](https://therokuchannel.roku.com/)
+
+### Channel logo lookup
+
+The scheduled playlist workflow builds small per-playlist URL indexes for
+Samsung TV Plus, Pluto TV, Plex, Roku and Tubi. It uses unique regional
+iptv-org name matches and a bounded daily Wikimedia search for confirmed
+public-domain candidates. The indexes contain URLs only, not image files.
+Unmatched or ambiguous names remain unmatched. Wikimedia source and license
+details for accepted matches are recorded in `wiki_logo_matches.json`.
