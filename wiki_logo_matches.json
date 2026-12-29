@@ -1,4 +1,12 @@
 {
+  "US:khou11": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "KHOU 11",
+    "source": "https://commons.wikimedia.org/wiki/File:KHOU_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/KHOU_logo.svg",
+    "wikidata": "Q731804"
+  },
   "US:news5cleveland": {
     "country": "US",
     "license": "Public domain",
