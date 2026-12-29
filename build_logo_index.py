@@ -1,6 +1,8 @@
 """Build small, per-playlist logo lookup files from iptv-org metadata.
 
-Only unique exact name/alias matches are included. No image files are stored.
+Only unique exact name/alias matches are included. Indexes cover both missing
+and existing playlist logos so clients can recover from broken image URLs.
+No image files are stored.
 """
 import argparse
 import collections
@@ -78,8 +80,6 @@ def build(channels, logos):
         entries = {}
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#EXTINF") or "," not in line:
-                continue
-            if re.search(r'tvg-logo="[^"]+"', line):
                 continue
             name = channel_key(extinf_name(line))
             country = region if region in REGION_CODES else None
