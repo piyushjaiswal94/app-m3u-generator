@@ -45,7 +45,7 @@ print('Station logo candidates',len(candidates))
 files=list(dict.fromkeys(x[1] for x in candidates.values()))
 metadata={}
 for start in range(0,len(files),20):
- q=query(dict(titles='|'.join(files[start:start+20]),prop='imageinfo',iiprop='url|extmetadata',iiurlwidth=256))
+ q=query(dict(titles='|'.join(files[start:start+20]),prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=256))
  for page in q['pages'].values():
   info=page.get('imageinfo',[{}])[0]; meta=info.get('extmetadata',{})
   license=meta.get('LicenseShortName',{}).get('value','')
