@@ -78,10 +78,23 @@ def build(channels, logos):
             continue
         region = match.group(2).upper()
         entries = {}
+        conflicting_ids = set()
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#EXTINF") or "," not in line:
                 continue
             name = channel_key(extinf_name(line))
+            id_match = re.search(r'\btvg-id="([^"]+)"', line)
+            logo_match = re.search(r'\btvg-logo="([^"]+)"', line)
+            channel_id = id_match.group(1).strip().lower() if id_match else ""
+            source_logo = logo_match.group(1).strip() if logo_match else ""
+            # Channel IDs preserve provider identity when names collide.
+            if channel_id and source_logo.startswith("https://") and channel_id not in conflicting_ids:
+                id_key = "id:" + channel_id
+                if id_key in entries and entries[id_key] != source_logo:
+                    entries.pop(id_key)
+                    conflicting_ids.add(channel_id)
+                else:
+                    entries[id_key] = source_logo
             country = region if region in REGION_CODES else None
             group = re.search(r'group-title="([^"]*)"', line)
             if not country and group:
@@ -91,6 +104,8 @@ def build(channels, logos):
                 entries[name] = wiki_match["url"]
             if match.group(1) == "samsungtvplus" and country == "US" and name in curated:
                 entries[name] = curated[name]
+            if name in entries:
+                continue
             candidates = by_name.get(name, set())
             if country:
                 candidates = {item for item in candidates if item[0] == country}
