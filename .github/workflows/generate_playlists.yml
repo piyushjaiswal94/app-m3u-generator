@@ -10,6 +10,7 @@ on:
     paths:
       - 'generate_playlists.py'
       - 'build_logo_index.py'
+      - 'research_station_logos.py'
       - '.github/workflows/generate_playlists.yml'
 
 permissions:
@@ -43,6 +44,10 @@ jobs:
       - name: Run Playlist Generation Script
         run: python generate_playlists.py
 
+      - name: Research public domain station logos
+        continue-on-error: true
+        run: python research_station_logos.py
+
       - name: Build online logo indexes
         continue-on-error: true
         run: python build_logo_index.py
@@ -66,9 +71,10 @@ jobs:
           
           mkdir -p playlists
           git add -A playlists/
+          git add -f samsung_us_commons_logos.json
           
           # Only commit if there are changes to avoid workflow errors
-          if [ -n "$(git status --porcelain playlists/)" ]; then
+          if [ -n "$(git status --porcelain)" ]; then
             git commit -m "🔄 Updated FAST playlists"
             git push origin main
           else

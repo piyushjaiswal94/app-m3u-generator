@@ -27,6 +27,10 @@ def normalized(name):
     return " ".join(name.split()).lower()
 
 
+def channel_key(name):
+    return "".join(char for char in normalized(name) if char.isalnum())
+
+
 def read_data(path, url):
     if path:
         return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -41,11 +45,15 @@ def build(channels, logos):
             continue
         for name in [channel["name"], *channel.get("alt_names", [])]:
             if name:
-                by_name[normalized(name)].add((channel["country"], channel["id"]))
+                by_name[channel_key(name)].add((channel["country"], channel["id"]))
     by_id = collections.defaultdict(list)
     for logo in logos:
         if logo.get("in_use") and logo.get("url", "").startswith("https://"):
             by_id[logo["channel"]].append(logo)
+    curated_path = ROOT / "samsung_us_commons_logos.json"
+    curated = json.loads(curated_path.read_text(encoding="utf-8")) if curated_path.exists() else {}
+    curated = {channel_key(name): item["url"] for name, item in curated.items()
+               if item.get("license") == "Public domain" and item.get("url", "").startswith("https://")}
     output = {}
     for path in PLAYLISTS.glob("*.m3u"):
         match = re.fullmatch(r"(" + "|".join(PROVIDERS) + r")_([a-z]+)", path.stem)
@@ -58,11 +66,13 @@ def build(channels, logos):
                 continue
             if re.search(r'tvg-logo="[^"]+"', line):
                 continue
-            name = normalized(line.split(",", 1)[1])
+            name = channel_key(line.split(",", 1)[1])
             country = region if region in REGION_CODES else None
             group = re.search(r'group-title="([^"]*)"', line)
             if not country and group:
                 country = REGIONS.get(normalized(group.group(1)))
+            if match.group(1) == "samsungtvplus" and country == "US" and name in curated:
+                entries[name] = curated[name]
             candidates = by_name.get(name, set())
             if country:
                 candidates = {item for item in candidates if item[0] == country}

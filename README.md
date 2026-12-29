@@ -57,6 +57,9 @@ with an empty logo field.
 The daily workflow builds small per-playlist logo indexes under
 `playlists/logo-index/` using [iptv-org](https://github.com/iptv-org/api) metadata.
 Only unique exact name or alias matches in the relevant country are included.
+Additional US Samsung station logos are researched from Wikimedia Commons
+and recorded with source links in `samsung_us_commons_logos.json`. Only files
+marked public domain are included. Station trademarks remain with their owners.
 The indexes contain URLs, not image files. Logos remain the property of their owners.
 The workflow retains existing indexes if the metadata service is unavailable.
 
