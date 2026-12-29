@@ -35,6 +35,14 @@ This repository automatically generates M3U playlist files for various free ad-s
 * **Regions:** au, ca, es, fr, gb, mx, nz, us, and all.
 
 ### 🔹 Samsung TV Plus
+Samsung logo fields use the current upstream value when available. Missing values
+may use an exact Samsung channel ID match from the historical playlist at
+[commit 0eb84186](https://github.com/piyushjaiswal94/app-m3u-generator/blob/0eb84186/playlists/samsungtvplus_all.m3u).
+A small set of additional US matches is documented in
+`samsung_logo_sources.json`, using [iptv-org channel and logo metadata](https://github.com/iptv-org/api).
+Logos belong to their respective owners. Unmatched channels remain in the playlist
+with an empty logo field.
+
 **File:** `samsungtvplus_[region].m3u`
 * **Regions:** at, ca, ch, de, es, fr, gb, in, it, kr, us, and all.
 

@@ -187,10 +187,21 @@ def generate_plex_m3u():
             for _, _, extinf, url in channel_list: output_lines.extend([extinf, url])
             write_m3u_file(f"plex_{region}.m3u", "".join(output_lines))
 
+def load_samsung_logo_fallbacks():
+    """Historical Samsung logo URLs, matched only by exact channel ID."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samsung_logo_fallbacks.json")
+    try:
+        with open(path, encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, ValueError):
+        return {}
+
+
 def generate_samsungtvplus_m3u():
     data = fetch_url('https://github.com/matthuisman/i.mjh.nz/raw/refs/heads/master/SamsungTVPlus/.channels.json.gz', is_json=True, is_gzipped=True)
     if not data or 'regions' not in data: return
     slug_template = data.get('slug', '{id}.m3u8')
+    logo_fallbacks = load_samsung_logo_fallbacks()
 
     for region in list(data['regions'].keys()) + ['all']:
         is_all = region == 'all'
@@ -232,7 +243,7 @@ def generate_samsungtvplus_m3u():
                     ch['original_id'],
                     ch.get('chno'),
                     ch['name'],
-                    ch['logo'],
+                    ch.get('logo') or logo_fallbacks.get(ch['original_id'], ''),
                     group_title,
                     ch['name']
                 ),

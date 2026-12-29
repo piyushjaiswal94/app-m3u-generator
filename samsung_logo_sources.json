@@ -1,0 +1,72 @@
+{
+  "US2300001U1": {
+    "iptv_org_channel": "CBSNewsDetroit.us",
+    "name": "CBS News Detroit",
+    "url": "https://i.imgur.com/cMels2Y.png"
+  },
+  "USAJ1600001J9": {
+    "iptv_org_channel": "CBSNews247.us",
+    "name": "CBS News 24/7",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png"
+  },
+  "USBB48000041V": {
+    "iptv_org_channel": "CBSSportsHQ.us",
+    "name": "CBS Sports HQ",
+    "url": "https://i.imgur.com/q8BENJg.png"
+  },
+  "USBD1200014PF": {
+    "iptv_org_channel": "CBSNewsBoston.us",
+    "name": "CBS News Boston",
+    "url": "https://i.imgur.com/9un7R3N.png"
+  },
+  "USBD12000275I": {
+    "iptv_org_channel": "CBSNewsNewYork.us",
+    "name": "CBS News New York",
+    "url": "https://i.imgur.com/bpc4v0u.png"
+  },
+  "USBD1200028IB": {
+    "iptv_org_channel": "CBSNewsBaltimore.us",
+    "name": "CBS News Baltimore",
+    "url": "https://i.imgur.com/jy3UfCe.png"
+  },
+  "USBD1200029SG": {
+    "iptv_org_channel": "CBSNewsPittsburgh.us",
+    "name": "CBS News Pittsburgh",
+    "url": "https://i.imgur.com/Un9IrUh.png"
+  },
+  "USBD1200030UU": {
+    "iptv_org_channel": "CBSNewsMiami.us",
+    "name": "CBS News Miami",
+    "url": "https://i.imgur.com/DExbVa9.png"
+  },
+  "USBD1200031DR": {
+    "iptv_org_channel": "CBSNewsMinnesota.us",
+    "name": "CBS News Minnesota",
+    "url": "https://i.imgur.com/ubxwfMY.png"
+  },
+  "USBD1700013GB": {
+    "iptv_org_channel": "CBSNewsColorado.us",
+    "name": "CBS News Colorado",
+    "url": "https://i.imgur.com/2oyYwBw.png"
+  },
+  "USBD2700010WB": {
+    "iptv_org_channel": "CBSNewsBayArea.us",
+    "name": "CBS News Bay Area",
+    "url": "https://static.wikia.nocookie.net/logopedia/images/1/1a/Logo-cbsn-bayarea-1920x1080.jpg/revision/latest/scale-to-width-down/512"
+  },
+  "USBD2700012MU": {
+    "iptv_org_channel": "CBSNewsSacramento.us",
+    "name": "CBS News Sacramento",
+    "url": "https://i.imgur.com/0e1kSGX.png"
+  },
+  "USBD7000081I": {
+    "iptv_org_channel": "CBSNewsChicago.us",
+    "name": "CBS News Chicago",
+    "url": "https://i.imgur.com/qGbVQir.png"
+  },
+  "USBD7000099T": {
+    "iptv_org_channel": "CBSNewsLosAngeles.us",
+    "name": "CBS News Los Angeles",
+    "url": "https://i.imgur.com/klULxMV.png"
+  }
+}

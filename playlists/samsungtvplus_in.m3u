@@ -279,7 +279,7 @@ https://jmp2.uk/stvp-INBA4900001DL
 https://jmp2.uk/stvp-INBD2500016OR
 #EXTINF:-1 channel-id="IN4600016DM" tvg-id="IN4600016DM" tvg-chno="1300" tvg-name="Rangmanch" tvg-logo="https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4600016DM_20260929T041357SQUARE.png&h=250" group-title="Entertainment",Rangmanch
 https://jmp2.uk/stvp-IN4600016DM
-#EXTINF:-1 channel-id="IN3000878C" tvg-id="IN3000878C" tvg-chno="99999" tvg-name="Red Bull TV" tvg-logo="" group-title="Sports",Red Bull TV
+#EXTINF:-1 channel-id="IN3000878C" tvg-id="IN3000878C" tvg-chno="99999" tvg-name="Red Bull TV" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN3000878C_20261208T045013SQUARE.png" group-title="Sports",Red Bull TV
 https://jmp2.uk/stvp-IN3000878C
 #EXTINF:-1 channel-id="INBA490002119" tvg-id="INBA490002119" tvg-chno="1418" tvg-name="Republic Bharat" tvg-logo="https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/INBA490002119_20261110T043322SQUARE.png&h=250" group-title="News",Republic Bharat
 https://jmp2.uk/stvp-INBA490002119
@@ -373,7 +373,7 @@ https://jmp2.uk/stvp-IN460000250
 https://jmp2.uk/stvp-IN460000585
 #EXTINF:-1 channel-id="IN800006BS" tvg-id="IN800006BS" tvg-chno="2027" tvg-name="Wild Stuff" tvg-logo="https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN800006BS_20260623T013247SQUARE.png&h=250" group-title="Entertainment",Wild Stuff
 https://jmp2.uk/stvp-IN800006BS
-#EXTINF:-1 channel-id="IN2400006S3" tvg-id="IN2400006S3" tvg-chno="99999" tvg-name="WION" tvg-logo="" group-title="Entertainment",WION
+#EXTINF:-1 channel-id="IN2400006S3" tvg-id="IN2400006S3" tvg-chno="99999" tvg-name="WION" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN2400006S3_20261201T051350SQUARE.png" group-title="Entertainment",WION
 https://jmp2.uk/stvp-IN2400006S3
 #EXTINF:-1 channel-id="INBA4900023QJ" tvg-id="INBA4900023QJ" tvg-chno="2019" tvg-name="Xplore" tvg-logo="https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/INBA4900023QJ_20260623T010424SQUARE.png&h=250" group-title="Entertainment",Xplore
 https://jmp2.uk/stvp-INBA4900023QJ
