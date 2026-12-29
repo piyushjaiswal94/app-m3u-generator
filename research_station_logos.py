@@ -7,8 +7,18 @@ existing=json.loads(cache_path.read_text()) if cache_path.exists() else {}
 items=[]
 for l in lines:
  if l.startswith('#EXTINF') and 'tvg-logo=""' in l:
-  name=l.split(',',1)[1].strip()
+  name=extinf_name(l)
   if name not in existing: items.append(name)
+def extinf_name(line):
+    quoted = False
+    for index, char in enumerate(line):
+        if char == '"':
+            quoted = not quoted
+        elif char == "," and not quoted:
+            return line[index + 1:].strip()
+    return ""
+
+
 def query(params):
  params.update(action='query',format='json')
  url='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode(params)

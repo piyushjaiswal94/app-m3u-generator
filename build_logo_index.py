@@ -23,6 +23,16 @@ REGION_CODES = set(REGIONS.values())
 PROVIDERS = ("samsungtvplus", "plutotv", "plex", "roku", "tubi")
 
 
+def extinf_name(line):
+    quoted = False
+    for index, char in enumerate(line):
+        if char == '"':
+            quoted = not quoted
+        elif char == "," and not quoted:
+            return line[index + 1:].strip()
+    return ""
+
+
 def normalized(name):
     return " ".join(name.split()).lower()
 
@@ -66,7 +76,7 @@ def build(channels, logos):
                 continue
             if re.search(r'tvg-logo="[^"]+"', line):
                 continue
-            name = channel_key(line.split(",", 1)[1])
+            name = channel_key(extinf_name(line))
             country = region if region in REGION_CODES else None
             group = re.search(r'group-title="([^"]*)"', line)
             if not country and group:
