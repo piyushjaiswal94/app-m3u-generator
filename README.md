@@ -52,6 +52,14 @@ with an empty logo field.
 
 ---
 
+### Online logo lookup
+
+The daily workflow builds small per-playlist logo indexes under
+`playlists/logo-index/` using [iptv-org](https://github.com/iptv-org/api) metadata.
+Only unique exact name or alias matches in the relevant country are included.
+The indexes contain URLs, not image files. Logos remain the property of their owners.
+The workflow retains existing indexes if the metadata service is unavailable.
+
 ## ▶️ How to Use
 
 The generated M3U files are located in the [`playlists/`](https://github.com/BuddyChewChew/app-m3u-generator/tree/main/playlists) directory.
