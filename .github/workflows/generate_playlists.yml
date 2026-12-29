@@ -10,6 +10,7 @@ on:
     paths:
       - 'generate_playlists.py'
       - 'build_logo_index.py'
+      - 'refresh_logo_sources.py'
       - 'research_channel_logos.py'
       - '.github/workflows/generate_playlists.yml'
 
@@ -39,7 +40,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           # Added urllib3 as it's required by your script's SSL configuration
-          pip install requests beautifulsoup4 lxml urllib3
+          pip install requests beautifulsoup4 lxml urllib3 pillow
 
       - name: Run Playlist Generation Script
         run: python generate_playlists.py
@@ -51,6 +52,10 @@ jobs:
       - name: Build online logo indexes
         continue-on-error: true
         run: python build_logo_index.py
+
+      - name: Refresh channel artwork matches
+        continue-on-error: true
+        run: python refresh_logo_sources.py
 
       - name: Fix Tubi EPG URL (The TiviMate Fix)
         run: |
