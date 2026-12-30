@@ -1,4 +1,52 @@
 {
+  "US:13newsnow": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "13 News Now",
+    "source": "https://commons.wikimedia.org/wiki/File:WVEC_logo_2021.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/WVEC_logo_2021.svg",
+    "wikidata": "Q3564820"
+  },
+  "US:5onyourside": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "5 On Your Side",
+    "source": "https://commons.wikimedia.org/wiki/File:KSDK_5_On_Your_Side_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/KSDK_5_On_Your_Side_logo.svg",
+    "wikidata": "Q6337579"
+  },
+  "US:arizonasfamily": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "Arizona's Family",
+    "source": "https://commons.wikimedia.org/wiki/File:Gray_Arizona%27s_Family_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Gray_Arizona%27s_Family_logo.svg",
+    "wikidata": "Q3191538"
+  },
+  "US:atlantanewsfirst": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "Atlanta News First",
+    "source": "https://commons.wikimedia.org/wiki/File:WANF_logo_(stacked_version)_2022.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/WANF_logo_%28stacked_version%29_2022.svg",
+    "wikidata": "Q7949690"
+  },
+  "US:boston25": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "Boston 25",
+    "source": "https://commons.wikimedia.org/wiki/File:WFXT_Boston_25_logo.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/WFXT_Boston_25_logo.png",
+    "wikidata": "Q7949607"
+  },
+  "US:kctv5": {
+    "country": "US",
+    "license": "Public domain",
+    "name": "KCTV 5",
+    "source": "https://commons.wikimedia.org/wiki/File:KCTV_5_2020_Logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/KCTV_5_2020_Logo.svg",
+    "wikidata": "Q365150"
+  },
   "US:khou11": {
     "country": "US",
     "license": "Public domain",
